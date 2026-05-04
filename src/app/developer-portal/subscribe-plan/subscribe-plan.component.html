@@ -1,0 +1,48 @@
+<div class="page-content">
+  <div class="page-header">
+    <div>
+      <h1><i class="fas fa-plug"></i> Subscribe to API Plan</h1>
+      <p class="page-subtitle">Connect your TPP app to an API product plan</p>
+    </div>
+  </div>
+
+  <div class="loading-container" *ngIf="isLoading"><div class="spinner"></div><span>Loading plans...</span></div>
+
+  <div *ngIf="!isLoading">
+    <div class="alert alert-error" *ngIf="errorMessage"><i class="fas fa-exclamation-circle"></i> {{ errorMessage }}</div>
+    <div class="alert alert-success" *ngIf="successMessage"><i class="fas fa-check-circle"></i> {{ successMessage }}</div>
+
+    <!-- Plan cards -->
+    <div class="grid-3 mb-20">
+      <div *ngFor="let plan of plans" class="glass-card plan-card"
+           [ngClass]="{ 'selected-plan': selectedPlanId === plan.planId }"
+           (click)="selectedPlanId = plan.planId">
+        <div class="flex items-center justify-between mb-12">
+          <span class="badge" [ngClass]="plan.environment === 'SANDBOX' ? 'badge-info' : 'badge-active'">{{ plan.environment }}</span>
+          <span class="text-sm text-muted">#{{ plan.planId }}</span>
+        </div>
+        <h4>{{ plan.apiProduct?.name || 'API Product' }}</h4>
+        <div class="plan-stats mt-12">
+          <div><span class="text-sm text-muted">Rate Limit</span><br><strong>{{ plan.rateLimitPerMin }}/min</strong></div>
+          <div><span class="text-sm text-muted">Daily Quota</span><br><strong>{{ plan.dailyQuota | number }}</strong></div>
+          <div><span class="text-sm text-muted">SLA</span><br><strong>{{ plan.sla }}%</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Select App + Subscribe -->
+    <div class="glass-card max-w-500">
+      <div class="form-group">
+        <label>Select Your App</label>
+        <select class="form-control" [(ngModel)]="selectedAppId">
+          <option [ngValue]="null" disabled>Choose an app</option>
+          <option *ngFor="let app of apps" [ngValue]="app.tppAppId">{{ app.appName }} ({{ app.status }})</option>
+        </select>
+      </div>
+      <button class="btn btn-primary btn-full" (click)="subscribe()" [disabled]="isSubscribing">
+        <span *ngIf="!isSubscribing"><i class="fas fa-link"></i> Subscribe</span>
+        <span *ngIf="isSubscribing"><i class="fas fa-spinner fa-spin"></i> Subscribing...</span>
+      </button>
+    </div>
+  </div>
+</div>

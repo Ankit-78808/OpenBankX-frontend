@@ -1,0 +1,6 @@
+.max-w-500 { max-width: 500px; margin: 0 auto; }
+.mb-20 { margin-bottom: 20px; }
+.plan-card { cursor: pointer; transition: all 0.2s; border: 2px solid transparent; }
+.plan-card:hover { transform: translateY(-2px); }
+.selected-plan { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(102,126,234,0.2); }
+.plan-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; text-align: center; }

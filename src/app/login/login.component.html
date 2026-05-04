@@ -1,0 +1,88 @@
+<div class="login-wrapper">
+  <div class="login-bg-shapes">
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+  </div>
+
+  <div class="login-container">
+    <div class="login-card">
+      <!-- Header -->
+      <div class="login-header">
+        <div class="login-logo">
+          <i class="fas fa-university"></i>
+        </div>
+        <h1>OpenBankX</h1>
+        <p class="login-subtitle">Open Banking Platform — PSD2 Compliant</p>
+      </div>
+
+      <!-- Error Alert -->
+      <div class="alert alert-error" *ngIf="errorMessage">
+        <i class="fas fa-exclamation-circle"></i>
+        {{ errorMessage }}
+      </div>
+
+      <!-- Success Alert -->
+      <div class="alert alert-success" *ngIf="successMessage">
+        <i class="fas fa-check-circle"></i>
+        {{ successMessage }}
+      </div>
+
+      <!-- Email Input -->
+      <div class="form-group">
+        <label>Email Address</label>
+        <div class="input-icon">
+          <i class="fas fa-envelope"></i>
+          <input type="email"
+                 class="form-control with-icon"
+                 placeholder="Enter your email"
+                 [(ngModel)]="email"
+                 (keyup.enter)="login()">
+        </div>
+      </div>
+
+      <!-- Password Input -->
+      <div class="form-group">
+        <label>Password</label>
+        <div class="input-icon">
+          <i class="fas fa-lock"></i>
+          <input type="password"
+                 class="form-control with-icon"
+                 placeholder="Enter your password"
+                 [(ngModel)]="password"
+                 (keyup.enter)="login()">
+        </div>
+      </div>
+
+      <!-- Login Button -->
+      <button class="btn btn-primary btn-full"
+              (click)="login()"
+              [disabled]="isLoading">
+        <span *ngIf="!isLoading">
+          <i class="fas fa-sign-in-alt"></i> Sign In
+        </span>
+        <span *ngIf="isLoading">
+          <i class="fas fa-spinner fa-spin"></i> Authenticating...
+        </span>
+      </button>
+
+      <!-- Register Link -->
+      <div class="register-link">
+        Don't have an account? <a routerLink="/register">Create one</a>
+      </div>
+
+      <!-- Demo Users Info -->
+      <div class="demo-info" *ngIf="!isLoading">
+        <div class="demo-title">
+          <i class="fas fa-info-circle"></i> Demo Accounts — click to fill
+        </div>
+        <div class="demo-list">
+          <div *ngFor="let demo of demoUsers" class="demo-item" (click)="fillEmail(demo.email)">
+            <span class="demo-email">{{ demo.email }}</span>
+            <span class="badge badge-info">{{ demo.role }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
